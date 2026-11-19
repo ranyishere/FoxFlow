@@ -13,15 +13,15 @@ simulations Microtubule {
 
     boundaryTime : Float := 40
     # CMA reference: TOTAL_TIME = 7200, DELTA = 0.4 (18000 steps), checkpoint every 60 steps.
-    movementTime : Float := 600
+    movementTime : Float := 7200
     checkpointEvery : Integer := 60
 
     # ---------------- STAGE 1: build the rectangular boundary + grid ----------------
-    # initialState : State := load("default")
-    # boundaryRules : SimulationRules := load("rules_boundary.fflow")
-    # boundaryGrammar : Grammar := Grammar(simFunctions, boundaryRules, simTypes)
-    # buildBoundary : Simulation := Simulation("boundary_latest.bin", boundaryGrammar, initialState,
-    #             params, boundaryTime)
+    initialState : State := load("default")
+    boundaryRules : SimulationRules := load("rules_boundary.fflow")
+    boundaryGrammar : Grammar := Grammar(simFunctions, boundaryRules, simTypes)
+    buildBoundary : Simulation := Simulation("boundary_latest.bin", boundaryGrammar, initialState,
+                params, boundaryTime)
 
     # ---------------- STAGE 2: microtubule dynamics ----------------
     # Load the state produced by STAGE 1 (checkpoints are written under my_results/).
