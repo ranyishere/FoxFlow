@@ -60,6 +60,12 @@ case "${1:-}" in
         shift
         python3 "$SCRIPT_DIR/src/utils/inspect_run.py" "$@"
         exit $? ;;
+    profile)
+        # ./run_example.sh profile <label=runs_dir> [<label=runs_dir> ...] [--out f.png]
+        # Needs runs started with FOXFLOW_PROFILE=1 (see src/utils/profile_report.py).
+        shift
+        python3 "$SCRIPT_DIR/src/utils/profile_report.py" "$@"
+        exit $? ;;
     help|-h|--help)
         julia "$IR_SCRIPT" help; exit 0 ;;
 esac
