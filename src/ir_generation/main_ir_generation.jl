@@ -1169,7 +1169,7 @@ function print_usage()
       --dggml <dir>      FoxFlowDGGML library root baked into the generated
                          CMakeLists.txt (or set the FOXFLOW_DGGML_DIR env var).
       --build-type <t>   CMake build type (Debug, Release, RelWithDebInfo, ...).
-                         Defaults to Debug when --gdb/--lldb is used.
+                         Defaults to Release (Debug when --gdb/--lldb is used).
       --gdb              (run only) Launch the built model under gdb (implies a
                          Debug build). Type `run` at the gdb prompt to start.
       --lldb             (run only) Same as --gdb but using lldb.
@@ -1236,7 +1236,7 @@ function main(args)
     emit_cmake = true
     do_watch = false
     debugger = ""
-    build_type = ""
+    build_type = "Release"
     positionals = String[]
     i = 1
     while i <= length(rest)

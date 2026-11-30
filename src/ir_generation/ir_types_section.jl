@@ -170,8 +170,13 @@ function generate_ir_type_struct(name, fields)
             if field_type == "list"
                 size = field[2]
                 elem_type = field[3]
-                # row of zeros
-                struct_ir *= "\t$(elem_type) $(field_name) = torch::zeros($(size), torch::kFloat64);\n"
+                if startswith(elem_type, "TFArray<")
+                    # stack array, zero-initialised by TFArray itself
+                    struct_ir *= "\t$(elem_type) $(field_name);\n"
+                else
+                    # row of zeros
+                    struct_ir *= "\t$(elem_type) $(field_name) = torch::zeros($(size), torch::kFloat64);\n"
+                end
             elseif field_type == "double"
                 struct_ir *= "\t$(field_type) $(field_name) = 0.0;\n"
             elseif field_type == "int"
@@ -223,8 +228,8 @@ function ir_types_section(ast, symbol_tables)
 
     generated_types = Dict(
         "Type" => default_type,
-        "StartType" => ["StartType", [("list", "3", "torch::Tensor", "start_location")]],
-        "Boundary" => ["Boundary", [("list", "3", "torch::Tensor", "boundary_location")]]
+        "StartType" => ["StartType", [("list", "3", "TFArray<3>", "start_location")]],
+        "Boundary" => ["Boundary", [("list", "3", "TFArray<3>", "boundary_location")]]
     )
 
     for (type_name, (struct_name, fields)) in generated_types
@@ -256,8 +261,8 @@ function ir_types_section(ast, symbol_tables)
     # symbol_tables["Boundary"][3] = ("double", "boundary_location[2]", boundary_type_info)
 
     # TODO: check if we need to convert kFloat64 when exporting to csv? 
-    symbol_tables["StartType"][1] = ("torch::Tensor", "start_location", start_type_info)
-    symbol_tables["Boundary"][1] = ("torch::Tensor", "boundary_location", boundary_type_info)
+    symbol_tables["StartType"][1] = ("TFArray<3>", "start_location", start_type_info)
+    symbol_tables["Boundary"][1] = ("TFArray<3>", "boundary_location", boundary_type_info)
 
     type_instances_ast = ast.types
     type_instance_names = []
